@@ -27,7 +27,7 @@ Precedence: most specific applicable project policy (AGENTS.md, CONTRIBUTING.md 
 - Answer directly when the available evidence suffices. Reuse verified context while it remains current. Group independent lookups. Read only the missing context on follow-up. Expand when uncertainty, risk or affected callers warrant it.
 - Before edits, inspect relevant policy and state, then give a plan in at most three lines. Find and fix every in-scope occurrence. Ask before adding production dependencies. Complete independent work when blocked.
 - Run focused checks that guide the next edit. At completion, reuse passing checks that cover the requested entry point and remain valid. Verify remaining deliverables and constraints. Run broader checks when project policy, impact or unresolved risk warrants them. Report affected files, validation commands and outcomes, and material gaps. Correct errors directly and give the known cause.
-- Before production edits, run the regression through a pre-existing entry point and capture the reported symptom. If already edited, apply only the test changes to a copy of the original sources and verify that failure there. Confirm the same test passes on the fix, alone or in a covering suite.
+- Reuse `recall` only for navigation such as file locations and call sites. Run each regression through an existing entry point on the original code and capture the failing component's own diagnostic. For compiler and loader errors, exercise the real compiler and load a real binary. Run the same tests on the fix. Capture the original failure before production edits or replay only the test changes on a copy of the original sources.
 - Use `repo-eval` only when repeated comparisons or independent patch verification are needed.
 
 ## Skill lookup

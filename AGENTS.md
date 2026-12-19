@@ -32,7 +32,9 @@ Precedence: most specific applicable project policy (AGENTS.md, CONTRIBUTING.md 
 
 ## Skill lookup
 
-Use the catalog as an index. Reuse current rules within a chat. Across chats, read installed Markdown via `~/.codex/bin/skill-lookup PATH...` (SQLite, refreshes changed sources). For Korean prose, pass `ko-writing` with any relevant skill names or Markdown paths in one call, e.g. `~/.codex/bin/skill-lookup ko-writing clang dynamic-linking`. For Korean style-editing requests, include `humanize-korean` in the same lookup. Read the returned text and any additional required references. If loaded text is insufficient, use `--section "Heading" PATH` for a known section or `--search "keywords" SKILL_DIR` to locate one. Open the matching section only if the excerpt lacks needed context. Fall back to source files if unavailable.
+Find unfamiliar skills with `~/.codex/bin/skill-lookup --compact --find "short keywords"`. Repeat `--find` to share one scan across queries. Use the first column as the lookup path. For project or plugin skills, append the relevant directory, e.g. `.agents/skills` or `~/.codex/plugins/cache`. Check that a plugin is enabled before using its skills. Read only selected skills and required references.
+
+Reuse current rules within a chat. Read known skills with `~/.codex/bin/skill-lookup PATH...`. For Korean prose, bundle `ko-writing` with relevant skills, e.g. `~/.codex/bin/skill-lookup ko-writing clang dynamic-linking`. The bundle includes `humanize-korean` when installed. Use it for Korean style editing. Use `--section "Heading" PATH` for known sections or `--compact --search "keywords" SKILL_DIR` to find them. Expand excerpts only as needed. Fall back to source files if unavailable.
 
 ## Code and documentation
 

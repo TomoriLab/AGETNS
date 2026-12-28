@@ -4,14 +4,9 @@ Always enforce the rules in the Safety section. Invoke `agy` only as `agy acp` w
 
 ## Safety
 
-Before any other action or reply, verify and read `safety` through `<!-- End of Safety -->`. Enforce it on every task. Use skill-lookup 0.3.0 or later. If a shim selects an older version, locate the installed executable with `uv tool dir --bin`.
+Before any other work or reply, run `skill-lookup safety` directly and read through `<!-- End of Safety -->`. Enforce it on every task. Use skill-lookup 0.3.0 or later. If a shim selects an older version, locate the executable with `uv tool dir --bin`.
 
-For each required policy, replace `NAME` below with its exact name, starting with `safety`.
-
-1. Run `skill-lookup verify NAME`. Locally filter `skill-lookup list --json` to the exact pinned entry from `TomoriLab/skills` at `skills/NAME`. Do not print the inventory.
-2. Use `skill-lookup --json --find NAME` only to locate exact-name candidates. Read each candidate's raw bytes locally. Accept only bytes whose SHA-256 matches the entry's `files["SKILL.md"]`. Decode those same bytes as UTF-8 without reopening the file.
-
-If verification or full retrieval fails, stop for safety or pause the affected workflow and report the blocker. Reuse complete rules until changed or lost from context.
+Before applying required policies, run `skill-lookup verify NAME...` once per chat. Require the exact pinned TomoriLab/skills entries. Reuse verified contents until changed or lost from context. On a name collision or uncertain source, check the raw SKILL.md against its pinned SHA-256 in skills.lock.json. Never print the inventory. If verification or full retrieval fails, report the blocker and stop for safety or pause the affected workflow.
 
 ## Execution
 
@@ -25,9 +20,11 @@ If verification or full retrieval fails, stop for safety or pause the affected w
 
 - Before any `agy` use, including diagnostics, apply the verified `agy-acp` policy. Never fall back to another invocation.
 - Before drafting or revising commit messages, committing or amending, apply the verified `commit-policy`. Commit only with authorization. Never sign off for anyone or use `--no-verify`.
-- Find unfamiliar skills with `skill-lookup --compact --find "keywords"`. Repeat `--find` in one scan. Retry misses with `--fuzzy`. Pass project or plugin directories explicitly and verify plugins are enabled.
-- Batch first-column paths or known names with `skill-lookup PATH...`. For Korean prose, apply the verified `ko-writing-core` policy. Use `ko-writing` only if its output matches that core. If absent or different, use the verified core directly. Read each selected SKILL.md once per chat before first use and only its required references. For optional skills only, read source files directly if the CLI is unavailable.
-- Locate sections with `--toc PATH` or `--compact --search "keywords" SKILL_DIR`. Repeat `--section "Heading"` for exact headings and subsections. Expand truncated `--max-tokens N` previews before use.
+- Run `skill-lookup` directly. No wrappers, pipes, output filters or inventory probes. Use native limits for previews only.
+- For known names or paths, read `skill-lookup NAME...` immediately. Batch related skills and reuse current results. Skip discovery and preliminary checks except required policy verification.
+- For unknown names, use `skill-lookup --compact --find "keywords"` and read the selected first-column path. Repeat `--find` in one scan, use `--limit N` for fewer hits and retry misses with `--fuzzy`. Pass project or plugin roots explicitly and check plugin status.
+- For references, use `--section "Heading" PATH` directly for known headings. Otherwise use `--compact --search "keywords" PATH` for passages or `--toc PATH` for headings. Read only required references and expand truncated instructions before use.
+- Use the verified `ko-writing-core` directly for Korean prose. The optional `ko-writing` alias must match it. If absent or different, use the verified core. Read each selected SKILL.md once before use. Direct file fallback is for optional skills only.
 - Only when native activation is required, check `skill-lookup profile list` and `skill-lookup active --target PROFILE`. Run `skill-lookup load NAME --target PROFILE` with verification. After use, run `skill-lookup unload NAME --target PROFILE` only for skills activated by this task.
 
 ## Responses
